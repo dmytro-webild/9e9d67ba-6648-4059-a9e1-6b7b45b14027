@@ -25,7 +25,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import FluidPanel from "@/components/kit/FluidPanel";
-import MutedAccentTitle from "@/components/kit/MutedAccentTitle";
+import TypewriterText from "@/components/showcase/TypewriterText";
 import { useKitMotion } from "@/components/kit/kitMotion";
 
 type Button = { text: string; href: string };
@@ -59,6 +59,7 @@ type HeroFluidDashboardProps = {
   tag?: string;
   title?: string;
   mutedTitle?: string;
+  typewriterWords?: string[];
   description?: string;
   primaryButton?: Button;
   secondaryButton?: Button;
@@ -162,6 +163,7 @@ export default function HeroFluidDashboard({
   tag = "Now with AI-powered insights",
   title = "One platform to run your work.",
   mutedTitle = "to run your work.",
+  typewriterWords,
   description = "Plan projects, track results and keep your team in sync, all in one calm view, without the noise.",
   primaryButton = { text: "Start for free", href: "#pricing" },
   secondaryButton = { text: "View demo", href: "#contact" },
@@ -185,6 +187,16 @@ export default function HeroFluidDashboard({
   const mouseRotateX = useSpring(pointerY, { stiffness: 120, damping: 20, mass: 0.6 });
   const winRef = useRef<HTMLDivElement>(null);
   const fit = variant !== "overview";
+
+  const defaultWords = ["Autonomous Agents", "AI Agents", "Automated Growth", "Marketing Automation"];
+  const wordsToUse = typewriterWords && typewriterWords.length > 0 ? typewriterWords : defaultWords;
+  let beforeText = title;
+  const firstWord = wordsToUse[0];
+  if (firstWord && title.includes(firstWord)) {
+    beforeText = title.slice(0, title.indexOf(firstWord)).trimEnd();
+  } else if (mutedTitle && title.includes(mutedTitle)) {
+    beforeText = title.slice(0, title.indexOf(mutedTitle)).trimEnd();
+  }
 
   useEffect(() => {
     const win = winRef.current;
@@ -259,7 +271,15 @@ export default function HeroFluidDashboard({
             <Sparkle aria-hidden="true" size={12} fill="currentColor" />
             <p className="text-[length:var(--text-small)] leading-none">{tag}</p>
           </motion.div>
-          <MutedAccentTitle as="h1" text={title} muted={mutedTitle} play delay={introDelay + 0.1} className="mt-6 max-w-[16ch] text-[length:calc(var(--text-display)*0.84)]" />
+          <motion.div {...rise(1)}>
+            <TypewriterText
+              as="h1"
+              before={beforeText}
+              words={wordsToUse}
+              wordClassName="text-muted-foreground"
+              className="mt-6 max-w-[16ch] text-[length:calc(var(--text-display)*0.84)]"
+            />
+          </motion.div>
           {description && (
             <motion.p {...rise(2)} className="mt-6 max-w-[34rem] text-balance text-[length:var(--text-body-lg)] leading-[1.55] text-muted-foreground">
               {description}
