@@ -14,6 +14,12 @@ export default function HomePage() {
           tag="Next-Gen AI Agents"
           title="Scale Your Marketing with Autonomous Agents"
           mutedTitle="with Autonomous Agents"
+          typewriterWords={[
+            "Autonomous Agents",
+            "AI Agents",
+            "Automated Growth",
+            "Marketing Automation"
+          ]}
           description="Minion AI allows you to create, deploy, and manage intelligent AI agents that handle your marketing automation, freeing you to focus on growth."
           primaryButton={{
             text: "Build Your Agent",
