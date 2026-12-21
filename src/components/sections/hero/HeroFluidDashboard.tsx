@@ -106,7 +106,7 @@ export default function HeroFluidDashboard({
   return (
     <div id="hero" data-section="hero" className={className}>
       <LaptopScroll
-        imageSrc={imageSrc || "photo://minion ai agent marketing automation dashboard UI"}
+        imageSrc={imageSrc || "https://img.b2bpic.net/free-photo/modern-equipped-computer-lab_23-2149241199.jpg"}
         videoSrc={videoSrc}
         imageAlt="Minion AI Agent Dashboard"
         header={
