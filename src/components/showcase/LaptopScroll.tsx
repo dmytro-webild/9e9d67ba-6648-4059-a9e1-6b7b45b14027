@@ -381,7 +381,7 @@ export default function LaptopScroll({ header, title, imageSrc, videoSrc, imageA
           ) : videoSrc ? (
             <video src={videoSrc} crossOrigin="anonymous" aria-label={imageAlt || title || "Screen preview"} muted loop playsInline preload="auto" className="h-full w-full object-cover" />
           ) : (
-            <img src={imageSrc || "photo://minion ai agent marketing automation dashboard UI"} crossOrigin="anonymous" alt={imageAlt || title || "Screen preview"} draggable={false} className="h-full w-full object-cover" />
+            <img src={imageSrc || "https://img.b2bpic.net/free-photo/forecast-expert-ceo-analyzing-investment-insights-negotiations-details_482257-122706.jpg"} crossOrigin="anonymous" alt={imageAlt || title || "Screen preview"} draggable={false} className="h-full w-full object-cover" />
           )}
         </div>
       </div>
