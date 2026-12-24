@@ -11,32 +11,32 @@ export default function Layout() {
           navItems={[
             {
               name: "Features",
-              href: "#services"
+              href: "/#services"
             },
             {
               name: "Solutions",
-              href: "#pricing"
+              href: "/#pricing"
             },
             {
               name: "Impact",
-              href: "#metrics"
+              href: "/#metrics"
             },
             {
               name: "Testimonials",
-              href: "#testimonial"
+              href: "/#testimonial"
             },
             {
               name: "FAQ",
-              href: "#faq"
+              href: "/#faq"
             }
           ]}
           primaryButton={{
             text: "Sign Up",
-            href: "#contact"
+            href: "/after-signup"
           }}
           secondaryButton={{
             text: "Contact Us",
-            href: "#contact"
+            href: "/#contact"
           }}
         />
       </header>
