@@ -31,7 +31,7 @@ export default function Layout() {
             }
           ]}
           primaryButton={{
-            text: "Request Access",
+            text: "Sign Up",
             href: "#contact"
           }}
           secondaryButton={{
